@@ -50,3 +50,11 @@ Commands are for PowerShell, run from C:\Users\A\repos\andrewgsavage.github.io\a
 
    git add data
    git commit -m "Add Nov 2026 patch data"
+
+
+Patch breakpoint changes page
+=============================
+
+summary.html compares two patches: how many hits each civ's typical units need to kill each other at age 2 and 3
+(the civ's starting techs plus the unit's own upgrades up to that age; tech ages come from extract_data.py).
+The typical units, with the age each is first made in, are listed in data/typical_units.json; edit it by hand.

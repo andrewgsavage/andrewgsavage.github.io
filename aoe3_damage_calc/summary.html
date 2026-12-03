@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Patch breakpoint changes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="summary-page">
+  <h1>Patch breakpoint changes</h1>
+  <p class="summary-intro">
+    How many hits each civ's typical units need to kill each other, before and after a patch,
+    at age 2 and age 3: the civ's starting techs plus each unit's own upgrades for that age (Veteran, Disciplined, ...),
+    no cards, arsenal techs or auras. Only attacks whose hits or seconds to kill changed are listed.
+    <a href="index.html">Back to the calculator</a>
+  </p>
+  <div class="summary-controls">
+    <label>From <select id="oldPatch"></select></label>
+    <label>to <select id="newPatch"></select></label>
+    <label>Age <select id="age">
+      <option value="all">2 and 3</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+    </select></label>
+    <label><input id="secondsOnly" type="checkbox"> Include changes in seconds only (same hits)</label>
+  </div>
+  <p id="status"></p>
+
+  <h2>By civ</h2>
+  <p class="summary-intro">Better and worse count attack rows: one of the civ's units killing an opponent's unit in fewer or more hits, or being killed in more or fewer. Pick a civ for its changes by opponent.</p>
+  <table id="byCiv"></table>
+  <p id="missing"></p>
+
+  <h2>Grid</h2>
+  <p class="summary-intro">One civ's typical units' attacks (rows) against another's (columns). In each cell the top-left triangle is the row's attack
+    killing the column's unit, the bottom-right the column's attack killing the row's unit. The number is the % change in time to kill;
+    green is better for the row civ, red worse, stronger the bigger the change. Bold where the hits to kill changed. Hover for the details.</p>
+  <div class="summary-controls">
+    <label>Civ <select id="gridCiv"></select></label>
+    <label>vs <select id="gridOpp"></select></label>
+    <label>Age <select id="gridAge"><option>2</option><option selected>3</option></select></label>
+  </div>
+  <div class="grid-wrap"><table id="grid" class="grid"></table></div>
+
+  <div id="civDetail"></div>
+  <script type="module" src="summarypage.js"></script>
+</body>
+</html>

@@ -182,3 +182,163 @@ img.stance {
 .simple .stats, .simple .tags, .simple .detail {
   display: none;
 }
+
+/*
+  Patch breakpoint changes page (summary.html)
+*/
+.summary-page {
+  margin: 0 16px;
+}
+.summary-intro {
+  max-width: 900px;
+}
+.summary-controls label {
+  margin-right: 16px;
+}
+.summary-page table {
+  margin-bottom: 12px;
+}
+.summary-page tr.selected td {
+  font-weight: 600;
+}
+.summary-page details {
+  margin: 6px 0;
+}
+.summary-page summary {
+  cursor: pointer;
+}
+td.gain-better, tr.gain-better td {
+  background-color: #b7d8b0;
+}
+td.gain-worse, tr.gain-worse td {
+  background-color: #e8b4b4;
+}
+td.gain-better:empty, td.gain-worse:empty {
+  background-color: transparent;
+}
+.gain-better-text {
+  color: #2a7a1f;
+}
+.gain-worse-text {
+  color: #a32020;
+}
+/* the grid: each cell split into a top-left triangle (row attacks column) and a bottom-right one (column attacks row) */
+.grid-wrap {
+  overflow-x: auto;
+}
+table.grid {
+  border-collapse: collapse;
+}
+table.grid th {
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 0;
+  padding: 2px 4px;
+}
+table.grid th.unit-head {
+  border-bottom: 1px solid #000;
+}
+table.grid td.tri-cell {
+  position: relative;
+  width: 56px;
+  min-width: 56px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #fff;
+}
+.tri {
+  position: absolute;
+  inset: 0;
+  font-size: 10px;
+  cursor: default;
+}
+.tri-attack {
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.tri-defend {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.tri span {
+  position: absolute;
+}
+.tri-attack span {
+  top: 2px;
+  left: 3px;
+}
+.tri-defend span {
+  bottom: 2px;
+  right: 3px;
+}
+.tri.breakpoint span {
+  font-weight: 700;
+}
+table.grid tr:nth-child(even), table.grid tr {
+  background-color: transparent;
+}
+table.grid tbody tr.unit-start th, table.grid tbody tr.unit-start td {
+  border-top: 2px solid #000;
+}
+/* a faint line between the two triangles, seen where neither changed */
+table.grid td.tri-cell {
+  background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), #999 50%, transparent calc(50% + 0.5px));
+}
+/* every grid cell is the same square, so the triangles keep one shape; column heads wrap their
+   labels and stance icons onto more lines rather than widening the column */
+table.grid td.tri-cell {
+  width: 56px;
+  min-width: 56px;
+  max-width: 56px;
+  height: 56px;
+  box-sizing: border-box;
+}
+table.grid th.attack-head {
+  width: 56px;
+  min-width: 56px;
+  max-width: 56px;
+  vertical-align: bottom;
+}
+table.grid th.unit-head {
+  white-space: normal;
+}
+table.grid .attack-label {
+  white-space: normal;
+}
+table.grid .stances {
+  white-space: normal;
+}
+table.grid img.stance {
+  width: 16px;
+  height: 16px;
+  margin: 1px;
+}
+/* row heads keep each row to the cell height: label, then icons on one line */
+table.grid th.attack-row-head {
+  height: 56px;
+  white-space: nowrap;
+}
+table.grid th.attack-head, table.grid th.attack-row-head {
+  box-sizing: border-box;
+}
+table.grid th.unit-head, table.grid th.attack-head {
+  overflow-wrap: anywhere;
+}
+/* unit portraits in the grid heads, above the name over columns and beside it on rows */
+table.grid img.unit-portrait {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 2px auto;
+}
+table.grid th.unit-row-head img.unit-portrait {
+  margin: 2px 0;
+}
+table.grid th.unit-row-head {
+  white-space: nowrap;
+}
+table.grid th.unit-row-head img.unit-portrait {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  margin: 0 4px 0 0;
+  vertical-align: middle;
+}

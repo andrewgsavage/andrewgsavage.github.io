@@ -84,6 +84,9 @@ ATTACK_VALUES = ["damage", "maxrange", "rof", "damagecap", "damagearea", "damage
 UNIT_GROUPS = {"Mercenary": "Mercenary", "Native": "AbstractNativeWarrior", "Consulate": "AbstractConsulateUnit"}
 # guard upgrades (RGRedcoats, DERGArbalester, ...) also apply the techs they turn on, e.g. GuardMusketeers
 GUARD_UPGRADE = re.compile(r"(DE)?RG[A-Z]")
+# the shadow techs every civ gets on reaching an age; a tech needing one of them, directly or through
+# another tech, can't be had before that age
+AGE_TECHS = {"Colonialize": 2, "Fortressize": 3, "Industrialize": 4, "Imperialize": 5}
 
 
 def set_game_dir(game_dir, ui_dir=None):
@@ -175,6 +178,24 @@ def string_for(tech, tag, strings):
     return strings.get(text(el)) if el is not None else None
 
 
+def tech_age(name, techs_by_name, ages, seen=()):
+    """The earliest age the tech can be had in: the highest age its prerequisites need,
+    or the lowest when it needs only one of them (OrPrereqs); 1 when none need an age."""
+    if name in AGE_TECHS:
+        return AGE_TECHS[name]
+    if name in ages:
+        return ages[name]
+    tech = techs_by_name.get(name)
+    if tech is None or name in seen:
+        return 1
+    prereqs = [text(p) for p in tech.findall("prereqs/techstatus") if p.get("status") == "Active"]
+    needed = [tech_age(p, techs_by_name, ages, seen + (name,)) for p in prereqs]
+    either = "OrPrereqs" in [text(f) for f in tech.iter("flag")]
+    age = (min(needed) if either else max(needed)) if needed else 1
+    ages[name] = age
+    return age
+
+
 def extract_tech(tech, strings):
     name = tech.get("name")
     effects_el = first(tech, "effects")
@@ -195,6 +216,8 @@ def extract_tech(tech, strings):
         "effects": effects,
         # techs applied along with this one
         "statusTechs": status_techs,
+        # filled in by main: the earliest age the tech can be had in
+        "age": 1,
     }
 
 
@@ -317,6 +340,9 @@ def main():
     # only effects that can reach a military unit matter, and only techs that keep one, or are turned on by another
     unit_tags = {tag for u in units for tag in u["tags"] + [u["name"]]}
     techs = [extract_tech(t, strings) for t in techtree]
+    ages = {}
+    for tech in techs:
+        tech["age"] = tech_age(tech["name"], techs_by_name, ages)
     for tech in techs:
         tech["effects"] = [e for e in tech["effects"] if unit_tags.intersection(e["targets"])]
     status_targets = {name for t in techs for name in t["statusTechs"]}
