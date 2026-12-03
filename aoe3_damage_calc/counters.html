@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Civ matchup grid</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="summary-page counters-page">
+  <h1>Civ matchup grid</h1>
+  <p class="summary-intro">
+    Hits each civ's typical units need to kill the other civ's. Rows are one civ's units' attacks, columns the other's.
+    In each cell the top-left number is the hits for the row's attack to kill the column's unit, the bottom-right the hits
+    for the column's attack to kill the row's unit. The colour is who wins the trade for its cost, as in the calculator's
+    cross table: each side's cost-normalised dps (villager seconds of the enemy killed per second, per villager second spent)
+    compared, <span class="left">blue</span> where the row's unit wins, <span class="right">red</span> where the column's does,
+    darkest at 2× either way. Hover a cell for the seconds and ratio.
+    <a href="index.html">Back to the calculator</a> · <a href="summary.html">Patch breakpoint changes</a>
+  </p>
+  <div class="summary-controls">
+    <label>Patch <select id="patch"></select></label>
+    <label>Age <select id="age">
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3" selected>3</option>
+      <option value="4">4</option>
+    </select></label>
+    <span class="summary-intro">Picking an age shows the units made by then and switches the techs to each civ's starting techs
+      plus each unit's own upgrades for that age; click cards to change them.</span>
+  </div>
+  <p id="status"></p>
+
+  <div class="counters-sides">
+    <div class="counters-side">
+      <label>Rows <select id="civ"></select></label>
+      <div class="cards left"></div>
+    </div>
+    <div class="counters-side">
+      <label>Columns <select id="opp"></select></label>
+      <div class="cards right"></div>
+    </div>
+  </div>
+
+  <div class="grid-wrap"><table id="grid" class="grid counters"></table></div>
+  <script type="module" src="counterspage.js"></script>
+</body>
+</html>

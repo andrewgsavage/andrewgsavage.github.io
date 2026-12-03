@@ -342,3 +342,49 @@ table.grid th.unit-row-head img.unit-portrait {
   margin: 0 4px 0 0;
   vertical-align: middle;
 }
+
+/*
+  Civ matchup grid (counters.html): each cell coloured by who wins the trade, with the hits to kill each way
+*/
+.counters-page .left { color: #2166ac; font-weight: 600; }
+.counters-page .right { color: #b2182b; font-weight: 600; }
+.counters-page .cards.left, .counters-page .cards.right { color: inherit; font-weight: normal; }
+.counters-sides {
+  display: flex;
+  gap: 24px;
+  margin: 8px 0;
+}
+.counters-side {
+  flex: 1;
+}
+.counters-page .card img {
+  width: 36px;
+  height: 36px;
+  /* techs without an icon show their name, kept inside the card */
+  display: inline-block;
+  overflow: hidden;
+  font-size: 7px;
+  vertical-align: top;
+}
+.counters-page .cards {
+  max-height: 240px;
+  overflow-y: auto;
+}
+.counters-page .card_group {
+  margin: 2px 0;
+}
+table.grid.counters td.tri-cell span.hits {
+  position: absolute;
+  font-size: 15px;
+}
+table.grid.counters span.hits-attack {
+  top: 3px;
+  left: 5px;
+}
+table.grid.counters span.hits-defend {
+  bottom: 3px;
+  right: 5px;
+}
+table.grid.counters td.tri-cell.dark {
+  color: #fff;
+}

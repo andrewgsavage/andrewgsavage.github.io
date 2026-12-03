@@ -126,7 +126,7 @@ export function summarise(oldPatch, newPatch, typicalUnits){
 
 // A unit's attacks the breakpoint tables time (see calcBreakpoints), merged where every value is the same,
 // e.g. a musketeer's stance copies of its ranged attack: [{attackNames, label, stances}]
-function attackGroups(side){
+export function attackGroups(side){
   let groups = new Map()
   new Set(side.stats.filter(d => d['attackName']).map(d => d['attackName'])).forEach(function(name){
     if (hiddenAttackNames.includes(name)) { return }
